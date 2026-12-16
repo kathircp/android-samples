@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:paddingLeft="20dp"
+    android:paddingRight="20dp"
+    android:paddingTop="10dp"
+    tools:context="com.kc.emicalc.MainActivity">
+        <TextView
+            android:id="@+id/loanamt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hint_principal" />
+
+        <EditText
+
+            android:id="@+id/principal"
+            style="@style/CustomFontStyle"
+            android:hint="@string/hint_principal"
+            tools:ignore="LabelFor" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hint_years" />
+
+        <EditText
+            android:id="@+id/years"
+            style="@style/CustomFontStyle"
+            android:hint="@string/hint_years"
+            />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hint_interest" />
+
+        <EditText
+            android:id="@+id/interest"
+            style="@style/CustomFontStyle"
+            android:hint="@string/hint_interest"
+            />
+
+        <GridLayout xmlns:android="http://schemas.android.com/apk/res/android"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="3"
+            android:rowCount="3"
+            android:padding="16dp">
+
+                <!-- Calculate -->
+                <LinearLayout
+                    android:id="@+id/btn_calculate2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/ic_calculate" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Calculate" />
+                </LinearLayout>
+
+                <!-- Schedule -->
+                <LinearLayout
+                    android:id="@+id/btn_amzt"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/ic_schedule" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Schedule" />
+                </LinearLayout>
+
+                <!-- Reset -->
+                <LinearLayout
+                    android:id="@+id/btn_clear"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/ic_refresh" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Reset" />
+                </LinearLayout>
+
+                <!-- Chart -->
+                <LinearLayout
+                    android:id="@+id/btn_chart"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/ic_show_chart" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Line Chart" />
+                </LinearLayout>
+                <!-- Chart -->
+                <LinearLayout
+                    android:id="@+id/btn_barchart"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/ic_bar_chart" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Bar Chart" />
+                </LinearLayout>
+                <!-- Chart -->
+                <LinearLayout
+                    android:id="@+id/btn_piechart"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/ic_pie_chart" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Pie Chart" />
+                </LinearLayout>
+
+        </GridLayout>
+
+
+        <TextView
+            android:text="@string/hint_emi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/emi"
+            style="@style/CustomFontStyle"
+            android:background="@drawable/back"
+            android:hint="@string/hint_emi" />
+
+        <TextView
+            android:text="@string/hint_total_amtandint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+             />
+
+        <TextView
+            android:id="@+id/amt_int_total"
+            style="@style/CustomFontStyle"
+            android:background="@drawable/back"
+            android:hint="@string/hint_total_amtandint"
+            />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hint_month_int" />
+
+        <TextView
+            android:id="@+id/amt_int_month"
+            style="@style/CustomFontStyle"
+            android:background="@drawable/back"
+            android:hint="@string/hint_month_int"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hint_yearly_int" />
+
+        <TextView
+            android:id="@+id/interest_yearly"
+            style="@style/CustomFontStyle"
+            android:background="@drawable/back"
+            android:hint="@string/hint_yearly_int"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hint_interest_total" />
+
+        <TextView
+            android:id="@+id/interest_total"
+            style="@style/CustomFontStyle"
+            android:background="@drawable/back"
+            android:hint="@string/hint_interest_total"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hint_yearly_interest" />
+
+        <TextView
+            android:id="@+id/interest_yearly_total"
+            style="@style/CustomFontStyle"
+            android:background="@drawable/back"
+            android:hint="@string/hint_yearly_interest"/>
+
+</LinearLayout>
