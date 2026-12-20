@@ -61,7 +61,7 @@ public class MainActivity extends AppCompatActivity {
 
         final TextView emi = (TextView) findViewById(R.id.emi);
         final TextView amt_int_total = (TextView) findViewById(R.id.amt_int_total);
-        final TextView amt_int_month = (TextView) findViewById(R.id.amt_int_month);
+        //final TextView amt_int_month = (TextView) findViewById(R.id.amt_int_month);
         final TextView startDateView = (TextView) findViewById(R.id.start_date);
         final TextView interest_total = (TextView) findViewById(R.id.interest_total);
         final TextView endDateView = (TextView) findViewById(R.id.end_date);
@@ -141,7 +141,7 @@ public class MainActivity extends AppCompatActivity {
                 ArrayList<Double> arrDbl = emiCalc.Calc_Loan_EMI(p, y, i);
                 emi.setText(String.valueOf(arrDbl.get(0).toString()));
                 amt_int_total.setText(String.valueOf(arrDbl.get(1).toString()));
-                amt_int_month.setText(String.valueOf(arrDbl.get(2).toString()));
+                //amt_int_month.setText(String.valueOf(arrDbl.get(2).toString()));
                 interest_total.setText(String.valueOf(arrDbl.get(4).toString()));
             }
         });
@@ -202,13 +202,13 @@ public class MainActivity extends AppCompatActivity {
                     final TextView emi = (TextView) findViewById(R.id.emi);
                     final TextView total = (TextView) findViewById(R.id.amt_int_total);
                     final TextView interest = (TextView) findViewById(R.id.interest_total);
-                    final TextView monthAmt = (TextView) findViewById(R.id.amt_int_month);
+                    //final TextView monthAmt = (TextView) findViewById(R.id.amt_int_month);
                     final TextView startDate = (TextView) findViewById(R.id.start_date);
                     final TextView endDate = (TextView) findViewById(R.id.end_date);
                     emi.setText("");
                     total.setText("");
                     interest.setText("");
-                    monthAmt.setText("");
+                    //monthAmt.setText("");
                     startDate.setText("");
                     endDate.setText("");
                 } catch (Exception ex) {
