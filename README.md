@@ -1,2 +1,0 @@
-# android-samples
-Android Samples
