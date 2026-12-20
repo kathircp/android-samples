@@ -50,8 +50,8 @@ public class ChartActivity extends Activity {
         for (int month = 0; month < amortArr.size(); month++) {
             interestEntries.add(new Entry(month+1, Float.parseFloat(amortArr.get(month).getInterest())));
             principalEntries.add(new Entry(month+1, Float.parseFloat(amortArr.get(month).getPrincipal())));
-            float total =  Float.parseFloat(amortArr.get(month).getInterest()) + Float.parseFloat(amortArr.get(month).getPrincipal());
-            totalEntries.add(new Entry(month+1, total));
+//            float total =  Float.parseFloat(amortArr.get(month).getInterest()) + Float.parseFloat(amortArr.get(month).getPrincipal());
+//            totalEntries.add(new Entry(month+1, total));
         }
 
         LineDataSet set1 = new LineDataSet(interestEntries, "Interest");
@@ -62,12 +62,12 @@ public class ChartActivity extends Activity {
         set2.setColor(Color.RED);
         set2.setCircleColor(Color.RED);
 
-        LineDataSet set3 = new LineDataSet(totalEntries, "Total Amount");
-        set3.setColor(Color.GREEN);
-        set3.setCircleColor(Color.GREEN);
+//        LineDataSet set3 = new LineDataSet(totalEntries, "Total Amount");
+//        set3.setColor(Color.GREEN);
+//        set3.setCircleColor(Color.GREEN);
 
         // Combine datasets
-        LineData lineData = new LineData(set1, set2, set3);
+        LineData lineData = new LineData(set1, set2);
 
         lineChart.setData(lineData);
         lineChart.getDescription().setEnabled(false);

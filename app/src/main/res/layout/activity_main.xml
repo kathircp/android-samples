@@ -2,7 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
 
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="fill_parent"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
@@ -19,19 +20,33 @@
         <EditText
 
             android:id="@+id/principal"
-            style="@style/CustomFontStyle"
-            android:hint="@string/hint_principal"
-            tools:ignore="LabelFor" />
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter loan amount (e.g., 1.2c, 5L)"
+            android:inputType="textNoSuggestions"
+            android:digits="0123456789.cClLkKmMbBtT"
+            android:maxLines="1"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#000000" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/hint_years" />
+            android:hint="@string/hint_years"
+            />
 
         <EditText
             android:id="@+id/years"
-            style="@style/CustomFontStyle"
-            android:hint="@string/hint_years"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Tenure in months (e.g., 2Y, 24)"
+            android:inputType="textNoSuggestions"
+            android:digits="0123456789.yY"
+            android:maxLines="1"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#000000" />
             />
         <TextView
             android:layout_width="match_parent"
@@ -40,8 +55,15 @@
 
         <EditText
             android:id="@+id/interest"
-            style="@style/CustomFontStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:hint="@string/hint_interest"
+            android:inputType="textNoSuggestions"
+            android:digits="0123456789"
+            android:maxLines="1"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#000000" />
             />
 
         <GridLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -170,74 +192,233 @@
                 </LinearLayout>
 
         </GridLayout>
-
-
-        <TextView
-            android:text="@string/hint_emi"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-
-        <TextView
-            android:id="@+id/emi"
-            style="@style/CustomFontStyle"
-            android:background="@drawable/back"
-            android:hint="@string/hint_emi" />
-
-        <TextView
-            android:text="@string/hint_total_amtandint"
+        <!-- EMI Layout -->
+        <GridLayout xmlns:android="http://schemas.android.com/apk/res/android"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-             />
+            android:columnCount="2"
+            android:rowCount="6"
+            android:layout_margin="10dp"
+            android:padding="2dp">
 
-        <TextView
-            android:id="@+id/amt_int_total"
-            style="@style/CustomFontStyle"
-            android:background="@drawable/back"
-            android:hint="@string/hint_total_amtandint"
-            />
+                <!-- EMI -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/hint_month_int" />
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_emi" />
 
-        <TextView
-            android:id="@+id/amt_int_month"
-            style="@style/CustomFontStyle"
-            android:background="@drawable/back"
-            android:hint="@string/hint_month_int"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Monthly EMI" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/emi"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textNoSuggestions"
+                            android:digits="0123456789"
+                            android:maxLines="1"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:textColor="#000000" />
+                        />
+                </LinearLayout>
+                <!-- Total AMount with In terest-->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/hint_yearly_int" />
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_total_payable" />
 
-        <TextView
-            android:id="@+id/interest_yearly"
-            style="@style/CustomFontStyle"
-            android:background="@drawable/back"
-            android:hint="@string/hint_yearly_int"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Principal + Interest" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/amt_int_total"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textNoSuggestions"
+                            android:digits="0123456789"
+                            android:maxLines="1"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:textColor="#000000" />
+                        />
+                </LinearLayout>
+                <!-- Total Interest -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="2dp"
+                    android:orientation="vertical">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/hint_interest_total" />
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_total_interest" />
 
-        <TextView
-            android:id="@+id/interest_total"
-            style="@style/CustomFontStyle"
-            android:background="@drawable/back"
-            android:hint="@string/hint_interest_total"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Total Interest" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="2dp"
+                    android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/interest_total"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textNoSuggestions"
+                            android:digits="0123456789"
+                            android:maxLines="1"
+                            android:textSize="24sp"
+                            android:layout_margin="2dp"
+                            android:textStyle="bold"
+                            android:textColor="#000000" />
+                        />
+                </LinearLayout>
+                <!-- Average interest per month-->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/hint_yearly_interest" />
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_avg_monthly_interest" />
 
-        <TextView
-            android:id="@+id/interest_yearly_total"
-            style="@style/CustomFontStyle"
-            android:background="@drawable/back"
-            android:hint="@string/hint_yearly_interest"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Average interest per month" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/amt_int_month"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textNoSuggestions"
+                            android:digits="0123456789"
+                            android:maxLines="1"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:textColor="#000000" />
+                        />
+                </LinearLayout>
+                <!--Starte Date -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
 
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_calendar_color" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Start Date" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/start_date"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textNoSuggestions"
+                            android:digits="0123456789"
+                            android:maxLines="1"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:textColor="#000000" />
+                        />
+                </LinearLayout>
+                <!--end Date-->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_calendar_color" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="End Date" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/end_date"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textNoSuggestions"
+                            android:digits="0123456789"
+                            android:maxLines="1"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:textColor="#000000" />
+                        />
+                </LinearLayout>
+        </GridLayout>
 </LinearLayout>

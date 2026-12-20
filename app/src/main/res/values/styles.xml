@@ -7,17 +7,13 @@
     <style name="CustomFontStyle">
         <item name="android:layout_width">fill_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:capitalize">characters</item>
-        <item name="android:typeface">monospace</item>
+
         <item name="android:textSize">8pt</item>
-        <item name="android:inputType">number</item>
-        <item name="android:digits">0123456789.</item>
         <item name="android:singleLine">true</item>
     </style>
     <style name="GreenText" parent="TextAppearance.AppCompat">
         <item name="android:textColor">#00FF00</item>
         <item name="android:textSize">8pt</item>
-        <item name="android:digits">0123456789.</item>
         <item name="android:singleLine">true</item>
     </style>
 

@@ -6,7 +6,7 @@
     <string name="hint_emi">Monthly EMI </string>
     <string name="hint_total_amtandint">Total Amount with Interest </string>
     <string name="hint_yearly_int">Interest per year </string>
-    <string name="hint_month_int">Interest per month </string>
+    <string name="hint_month_int">Average Interest per month </string>
     <string name="hint_interest_total">Total Interest for Loan </string>
     <string name="hint_yearly_interest">Yearly Interest for Loan </string>
     <string name="app_Amortization">Schedule</string>

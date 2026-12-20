@@ -1,26 +1,29 @@
 package com.kc.emicalc;
 
-import static android.app.ProgressDialog.show;
-
-import android.app.Activity;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
-import android.text.Editable;
+
 import android.text.TextUtils;
-import android.text.TextWatcher;
+
 import android.util.Log;
 import android.view.View;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import org.w3c.dom.Text;
 
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
-public class MainActivity extends Activity {
+public class MainActivity extends AppCompatActivity {
 
     final EMICalc emiCalc = new EMICalc();
 
@@ -29,67 +32,93 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        View rootView = findViewById(R.id.main);
+
+        final int left = rootView.getPaddingLeft();
+        final int top = rootView.getPaddingTop();
+        final int right = rootView.getPaddingRight();
+        final int bottom = rootView.getPaddingBottom();
+
+        ViewCompat.setOnApplyWindowInsetsListener(rootView,
+                (view, windowInsets) -> {
+
+            Insets insets = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars()
+            );
+            view.setPadding(
+                    left + insets.left,
+                    top + insets.top,
+                    right + insets.right,
+                    bottom + insets.bottom
+            );
+            return windowInsets;
+        });
+
         final TextView loanDisp = (TextView) findViewById(R.id.loanamt);
-        final EditText P = (EditText) findViewById(R.id.principal);
-        final EditText I = (EditText) findViewById(R.id.interest);
-        final EditText Y = (EditText) findViewById(R.id.years);
+        final EditText Principal = (EditText) findViewById(R.id.principal);
+        final EditText Interest = (EditText) findViewById(R.id.interest);
+        final EditText NoOfYear = (EditText) findViewById(R.id.years);
 
         final TextView emi = (TextView) findViewById(R.id.emi);
         final TextView amt_int_total = (TextView) findViewById(R.id.amt_int_total);
         final TextView amt_int_month = (TextView) findViewById(R.id.amt_int_month);
-        final TextView interest_yearly = (TextView) findViewById(R.id.interest_yearly);
+        final TextView startDateView = (TextView) findViewById(R.id.start_date);
         final TextView interest_total = (TextView) findViewById(R.id.interest_total);
-        final TextView interest_yearly_total = (TextView) findViewById(R.id.interest_yearly_total);
+        final TextView endDateView = (TextView) findViewById(R.id.end_date);
 
-        P.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
 
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                String loanStr = P.getText().toString();
-                int n = Integer.parseInt(loanStr);
+        Principal.setOnFocusChangeListener((v, hasFocus) -> {
+            if (!hasFocus) {
+                // EditText just lost focus
+                String inputPrincipal = Principal.getText().toString();
+                Log.d("Principal", inputPrincipal);
+                String loanTempStr = Utils.convertAmount(inputPrincipal);
+                Log.d("loan amount", loanTempStr);
                 String dispText = "";
-                //dispText += emiCalc.pw((n/1000000000)," Hundred");
-                dispText += emiCalc.pw((n / 10000000) % 100, " crore");
-                dispText += emiCalc.pw(((n / 100000) % 100), " lakh");
-                dispText += emiCalc.pw(((n / 1000) % 100), " thousand");
-                dispText += emiCalc.pw(((n / 100) % 10), " hundred");
-                dispText += emiCalc.pw((n % 100), " ");
+                double principalValue = Double.parseDouble(loanTempStr); // 100000.5
+
+                dispText += Utils.formatToIndianUnits(principalValue);
                 loanDisp.setText("Loan Amount Rs:" + dispText);
-            }
 
-            @Override
-            public void afterTextChanged(Editable s) {
-
+                Principal.setText(loanTempStr, TextView.BufferType.NORMAL);
             }
         });
+        NoOfYear.setOnFocusChangeListener((v, hasFocus) -> {
+            if (!hasFocus) {
+                // EditText just lost focus
+                String inputNoOfYears = NoOfYear.getText().toString();
+                Log.d("No of Years", inputNoOfYears);
+                String loanTempStr = Utils.convertAmount(inputNoOfYears);
+                Log.d("No of Years", loanTempStr);
+                NoOfYear.setText(loanTempStr, TextView.BufferType.NORMAL);
+            }
+        });
+
+
         LinearLayout calculateButton = findViewById(R.id.btn_calculate2);
         calculateButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
-                String st1 = P.getText().toString();
-                String st2 = I.getText().toString();
-                String st3 = Y.getText().toString();
+                String st1 = Principal.getText().toString();
+                String st2 = Interest.getText().toString();
+                String st3 = NoOfYear.getText().toString();
 
                 if (TextUtils.isEmpty(st1)) {
-                    P.setError("Enter Prncipal Amount");
-                    P.requestFocus();
+                    Principal.setError("Enter Prncipal Amount");
+                    Principal.requestFocus();
                     return;
                 }
 
                 if (TextUtils.isEmpty(st2)) {
-                    I.setError("Enter Interest Rate");
-                    I.requestFocus();
+                    Interest.setError("Enter Interest Rate");
+                    Interest.requestFocus();
                     return;
                 }
 
                 if (TextUtils.isEmpty(st3)) {
-                    Y.setError("Enter no of months");
-                    Y.requestFocus();
+                    NoOfYear.setError("Enter no of months");
+                    NoOfYear.requestFocus();
                     return;
                 }
 
@@ -97,13 +126,23 @@ public class MainActivity extends Activity {
                 float i = Float.parseFloat(st2);
                 float y = Float.parseFloat(st3);
 
+                long noOfMonths = Long.parseLong(st3);
+
+                // 1. Start date: 1st day of next month
+                LocalDate startDate = null;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    startDate = LocalDate.now().plusMonths(1).withDayOfMonth(1);
+                    LocalDate endDate = startDate.plusMonths(noOfMonths).minusDays(1);
+                    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMM yyyy");
+                    startDateView.setText(startDate.format(formatter));
+                    endDateView.setText(endDate.format(formatter));
+                }
+
                 ArrayList<Double> arrDbl = emiCalc.Calc_Loan_EMI(p, y, i);
                 emi.setText(String.valueOf(arrDbl.get(0).toString()));
                 amt_int_total.setText(String.valueOf(arrDbl.get(1).toString()));
                 amt_int_month.setText(String.valueOf(arrDbl.get(2).toString()));
-                interest_yearly.setText(String.valueOf(arrDbl.get(3).toString()));
                 interest_total.setText(String.valueOf(arrDbl.get(4).toString()));
-                interest_yearly_total.setText(String.valueOf(arrDbl.get(5).toString()));
             }
         });
 
@@ -118,6 +157,23 @@ public class MainActivity extends Activity {
                     String strP = P.getText().toString();
                     String strI = I.getText().toString();
                     String strY = Y.getText().toString();
+                    if (TextUtils.isEmpty(strP)) {
+                        P.setError("Enter Prncipal Amount");
+                        P.requestFocus();
+                        return;
+                    }
+
+                    if (TextUtils.isEmpty(strI)) {
+                        I.setError("Enter Interest Rate");
+                        I.requestFocus();
+                        return;
+                    }
+
+                    if (TextUtils.isEmpty(strY)) {
+                        Y.setError("Enter no of months");
+                        Y.requestFocus();
+                        return;
+                    }
                     ArrayList<Double> arrDbl = emiCalc.Calc_Loan_EMI(Float.parseFloat(strP), Float.parseFloat(strY), Float.parseFloat(strI));
 
                     Intent intent = new Intent(MainActivity.this, AmortizationList.class);
@@ -147,14 +203,14 @@ public class MainActivity extends Activity {
                     final TextView total = (TextView) findViewById(R.id.amt_int_total);
                     final TextView interest = (TextView) findViewById(R.id.interest_total);
                     final TextView monthAmt = (TextView) findViewById(R.id.amt_int_month);
-                    final TextView yealyAmt = (TextView) findViewById(R.id.interest_yearly);
-                    final TextView yealyTotAmt = (TextView) findViewById(R.id.interest_yearly_total);
+                    final TextView startDate = (TextView) findViewById(R.id.start_date);
+                    final TextView endDate = (TextView) findViewById(R.id.end_date);
                     emi.setText("");
                     total.setText("");
                     interest.setText("");
                     monthAmt.setText("");
-                    yealyAmt.setText("");
-                    yealyTotAmt.setText("");
+                    startDate.setText("");
+                    endDate.setText("");
                 } catch (Exception ex) {
                     Log.e("Error", ex.getMessage());
                 }
@@ -171,6 +227,25 @@ public class MainActivity extends Activity {
                     String strP = P.getText().toString();
                     String strI = I.getText().toString();
                     String strY = Y.getText().toString();
+
+                    if (TextUtils.isEmpty(strP)) {
+                        P.setError("Enter Prncipal Amount");
+                        P.requestFocus();
+                        return;
+                    }
+
+                    if (TextUtils.isEmpty(strI)) {
+                        I.setError("Enter Interest Rate");
+                        I.requestFocus();
+                        return;
+                    }
+
+                    if (TextUtils.isEmpty(strY)) {
+                        Y.setError("Enter no of months");
+                        Y.requestFocus();
+                        return;
+                    }
+
                     ArrayList<Double> arrDbl = emiCalc.Calc_Loan_EMI(Float.parseFloat(strP), Float.parseFloat(strY), Float.parseFloat(strI));
 
                     Intent intent = new Intent(MainActivity.this, ChartActivity.class);
@@ -194,6 +269,25 @@ public class MainActivity extends Activity {
                     String strP = P.getText().toString();
                     String strI = I.getText().toString();
                     String strY = Y.getText().toString();
+
+                    if (TextUtils.isEmpty(strP)) {
+                        P.setError("Enter Prncipal Amount");
+                        P.requestFocus();
+                        return;
+                    }
+
+                    if (TextUtils.isEmpty(strI)) {
+                        I.setError("Enter Interest Rate");
+                        I.requestFocus();
+                        return;
+                    }
+
+                    if (TextUtils.isEmpty(strY)) {
+                        Y.setError("Enter no of months");
+                        Y.requestFocus();
+                        return;
+                    }
+
                     ArrayList<Double> arrDbl = emiCalc.Calc_Loan_EMI(Float.parseFloat(strP), Float.parseFloat(strY), Float.parseFloat(strI));
 
                     Intent intent = new Intent(MainActivity.this, BarChartActivity.class);
@@ -217,6 +311,25 @@ public class MainActivity extends Activity {
                     String strP = P.getText().toString();
                     String strI = I.getText().toString();
                     String strY = Y.getText().toString();
+
+                    if (TextUtils.isEmpty(strP)) {
+                        P.setError("Enter Prncipal Amount");
+                        P.requestFocus();
+                        return;
+                    }
+
+                    if (TextUtils.isEmpty(strI)) {
+                        I.setError("Enter Interest Rate");
+                        I.requestFocus();
+                        return;
+                    }
+
+                    if (TextUtils.isEmpty(strY)) {
+                        Y.setError("Enter no of months");
+                        Y.requestFocus();
+                        return;
+                    }
+
                     ArrayList<Double> arrDbl = emiCalc.Calc_Loan_EMI(Float.parseFloat(strP), Float.parseFloat(strY), Float.parseFloat(strI));
 
                     Intent intent = new Intent(MainActivity.this, PieChartActivity.class);

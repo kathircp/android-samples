@@ -39,46 +39,25 @@ public class BarChartActivity extends Activity {
         String[] labels = new String[amortArr.size()];
         ArrayList<BarEntry> interestEntries = new ArrayList<>();
         ArrayList<BarEntry> principalEntries = new ArrayList<>();
-        ArrayList<BarEntry> outstanding = new ArrayList<>();
+        //ArrayList<BarEntry> outstanding = new ArrayList<>();
         for (int month = 0; month < amortArr.size(); month++) {
             interestEntries.add(new BarEntry(month, Float.parseFloat(amortArr.get(month).getInterest())));
             principalEntries.add(new BarEntry(month, Float.parseFloat(amortArr.get(month).getPrincipal())));
-            outstanding.add(new BarEntry(month, Float.parseFloat(amortArr.get(month).getBalance())));
+//            outstanding.add(new BarEntry(month, Float.parseFloat(amortArr.get(month).getBalance())));
             labels[month] = Integer.toString(month);
         }
         Log.d("Barchart: ", Integer.toString(amortArr.size()));
-// Dataset 1 - Principal
-//        ArrayList<BarEntry> principalEntries = new ArrayList<>();
-//        principalEntries.add(new BarEntry(0, 500000));
-//        principalEntries.add(new BarEntry(1, 400000));
-//        principalEntries.add(new BarEntry(2, 300000));
 
         BarDataSet principalSet =
                 new BarDataSet(principalEntries, "Principal");
         principalSet.setColor(Color.BLUE);
 
-// Dataset 2 - Interest
-//        ArrayList<BarEntry> interestEntries = new ArrayList<>();
-//        interestEntries.add(new BarEntry(0, 186511));
-//        interestEntries.add(new BarEntry(1, 150000));
-//        interestEntries.add(new BarEntry(2, 100000));
-
         BarDataSet interestSet =
                 new BarDataSet(interestEntries, "Interest");
         interestSet.setColor(Color.RED);
 
-// Dataset 3 - Total Repayment
-//        ArrayList<BarEntry> totalEntries = new ArrayList<>();
-//        totalEntries.add(new BarEntry(0, 686511));
-//        totalEntries.add(new BarEntry(1, 550000));
-//        totalEntries.add(new BarEntry(2, 400000));
-//
-        BarDataSet totalSet =
-                new BarDataSet(outstanding, "Outstanding");
-        totalSet.setColor(Color.GREEN);
-
         BarData barData =
-                new BarData(principalSet, interestSet, totalSet);
+                new BarData(principalSet, interestSet);
 
         float barWidth = 0.2f;
         float groupSpace = 0.2f;
@@ -88,14 +67,19 @@ public class BarChartActivity extends Activity {
 
         barChart.setData(barData);
 
+        // 2. Enable touch dragging (horizontal scrolling)
+        barChart.setDragEnabled(true);
+        barChart.setScaleXEnabled(true); // Optional: allows horizontal pinch-zoom
+        barChart.setScaleYEnabled(false); // Locks vertical zoom so bars stay aligned
+        barChart.setVisibleXRangeMaximum(6f);
+        barChart.moveViewToX(0f);
+
         barChart.getDescription().setEnabled(false);
         barChart.animateY(1000);
 
         XAxis xAxis = barChart.getXAxis();
         xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
         xAxis.setGranularity(1f);
-
-        //String[] labels = {"Principal", "Interest", "Outstanding"};
 
         xAxis.setValueFormatter(new IndexAxisValueFormatter(labels));
 
@@ -106,44 +90,6 @@ public class BarChartActivity extends Activity {
 
         barChart.groupBars(0, groupSpace, barSpace);
 
-        barChart.invalidate();
-    }
-    private void SetupLineChart(ArrayList<DataModal> amortArr)
-    {
-
-        Log.d("Test", Integer.toString(amortArr.size()));
-        BarChart barChart = findViewById(R.id.barChart);
-
-        // Dataset 1
-        ArrayList<BarEntry> interestEntries = new ArrayList<>();
-        ArrayList<BarEntry> principalEntries = new ArrayList<>();
-        ArrayList<BarEntry> outstandingEntries = new ArrayList<>();
-        for (int month = 0; month < amortArr.size(); month++) {
-            interestEntries.add(new BarEntry(month+1, Float.parseFloat(amortArr.get(month).getInterest())));
-            principalEntries.add(new BarEntry(month+1, Float.parseFloat(amortArr.get(month).getPrincipal())));
-            outstandingEntries.add(new BarEntry(month+1, Float.parseFloat(amortArr.get(month).getBalance())));
-        }
-
-        BarDataSet set1 = new BarDataSet(interestEntries, "Interest");
-        set1.setColor(Color.BLUE);
-
-        BarDataSet set2 = new BarDataSet(principalEntries, "Principle");
-        set2.setColor(Color.RED);
-
-        BarDataSet set3 = new BarDataSet(outstandingEntries, "Outstanding");
-        set3.setColor(Color.GREEN);
-
-        // Combine datasets
-        BarData barData = new BarData(set1, set2, set3);
-
-        barChart.getAxisLeft().setAxisMinimum(0f);
-        barChart.getAxisRight().setEnabled(false);
-
-        barChart.getXAxis().setPosition(XAxis.XAxisPosition.BOTTOM);
-        barChart.getDescription().setEnabled(false);
-        barChart.getLegend().setEnabled(true);
-
-        String[] labels = {"Interest", "Principal", "Outstanding"};
         barChart.invalidate();
     }
 }
